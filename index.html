@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100e12">
+<title>Tanisha — A Little Universe</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--ink:#100e12;--cream:#f2e9dc;--pink:#e9aebd;--red:#8d263e;--blue:#9fb9d8;--muted:#a99da2;--line:rgba(242,233,220,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}button{font:inherit;cursor:pointer}.grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#100e12dd,transparent)}.brand{font:11px 'DM Mono';letter-spacing:.18em;text-transform:uppercase;color:var(--pink)}.counter{font:10px 'DM Mono';letter-spacing:.16em;color:var(--muted)}.progress{position:fixed;top:0;left:0;height:2px;background:var(--pink);width:0;z-index:30;transition:width .4s}
+section{min-height:100svh;padding:120px 8vw 90px;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}.eyebrow{font:10px 'DM Mono';letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin-bottom:24px}.serif{font-family:'Playfair Display',serif;font-weight:500}.hero{background:radial-gradient(ellipse at 70% 40%,#512b3b 0%,#21151e 32%,#100e12 70%)}.hero:after{content:"";position:absolute;width:55vw;height:55vw;border:1px solid #e9aebd30;border-radius:50%;right:-12vw;top:15%;box-shadow:0 0 0 45px #e9aebd08,0 0 0 90px #e9aebd05}.hero-inner{position:relative;z-index:1;max-width:900px}.hero h1{font-size:clamp(4rem,11vw,10rem);line-height:.88;letter-spacing:-.065em;margin:0 0 30px}.hero h1 em{color:var(--pink);font-weight:500}.hero p{max-width:470px;color:#d3c4c5;line-height:1.8;font-size:15px}.cta{border:1px solid #e9aebd88;background:transparent;color:var(--cream);padding:15px 22px;margin-top:28px;letter-spacing:.08em;font:10px 'DM Mono';text-transform:uppercase;transition:.3s}.cta:hover{background:var(--pink);color:var(--ink);transform:translateY(-3px)}.tiny{font:10px 'DM Mono';letter-spacing:.12em;color:var(--muted);margin-top:70px}
+h2{font-size:clamp(3rem,7vw,6.8rem);line-height:.98;letter-spacing:-.05em;margin:0 0 28px}h2 em{color:var(--pink)}.intro{max-width:600px;color:#c9bdc0;line-height:1.85;font-size:16px}.split{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:center}.memory-card{border:1px solid var(--line);padding:36px;min-height:300px;background:linear-gradient(145deg,#ffffff0b,#ffffff02);position:relative}.memory-card:before{content:"";position:absolute;inset:12px;border:1px solid #e9aebd22;pointer-events:none}.memory-card .number{font:11px 'DM Mono';color:var(--pink)}.memory-card blockquote{font:clamp(1.7rem,3vw,2.7rem) 'Playfair Display';line-height:1.25;margin:45px 0 20px}.memory-card small{color:var(--muted);font:10px 'DM Mono';letter-spacing:.1em}
+.section-light{background:var(--cream);color:var(--ink)}.section-light .eyebrow{color:var(--red)}.section-light .intro{color:#5f5557}.section-light h2 em{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:42px}.tile{min-height:190px;border:1px solid var(--line);background:#ffffff08;color:inherit;text-align:left;padding:20px 16px;position:relative;transition:.35s;display:flex;flex-direction:column;justify-content:space-between}.tile:hover{transform:translateY(-7px);border-color:var(--pink);background:#e9aebd12}.tile .emoji{font-size:34px;filter:saturate(.8)}.tile strong{font:20px 'Playfair Display';font-weight:500}.tile span:last-child{font:9px 'DM Mono';letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.tile.light{border-color:#100e1222;background:#100e1206}.tile.light:hover{border-color:var(--red);background:#8d263e0c}.tile.light span:last-child{color:#71666a}
+.modal{position:fixed;inset:0;background:#08070beF;z-index:50;display:none;align-items:center;justify-content:center;padding:24px}.modal.show{display:flex}.modal-box{max-width:520px;width:100%;border:1px solid #e9aebd66;background:#171219;padding:48px 38px;position:relative;animation:rise .35s ease}.modal-box .x{position:absolute;right:18px;top:14px;border:0;background:none;color:var(--cream);font-size:24px}.modal-box h3{font:clamp(2rem,5vw,3.3rem) 'Playfair Display';margin:10px 0 18px;color:var(--pink)}.modal-box p{line-height:1.9;color:#d1c4c8}.modal-box .eyebrow{margin:0}
+.final{background:radial-gradient(ellipse at 50% 100%,#472432,#100e12 65%);text-align:center;align-items:center}.final h2{max-width:900px}.final .intro{max-width:560px}.signature{font:italic 25px 'Playfair Display';color:var(--pink);margin-top:32px}
+.dots{position:fixed;right:25px;top:50%;transform:translateY(-50%);z-index:11;display:flex;flex-direction:column;gap:11px}.dots a{width:5px;height:5px;border-radius:50%;background:#82747a;display:block;transition:.2s}.dots a.active{background:var(--pink);transform:scale(1.8)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}.orb{position:absolute;border-radius:50%;filter:blur(1px);opacity:.5;animation:float 7s ease-in-out infinite}.orb.one{width:10px;height:10px;background:var(--pink);right:18%;top:24%}.orb.two{width:6px;height:6px;background:var(--blue);right:32%;bottom:22%;animation-delay:2s}
+@media(max-width:800px){section{padding:105px 7vw 75px}.split{grid-template-columns:1fr;gap:34px}.grid{grid-template-columns:repeat(2,1fr)}.tile{min-height:150px}.dots{right:12px}.topbar{padding:18px 6vw}.hero:after{width:90vw;height:90vw;right:-40vw;top:20%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.lock-screen{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 35%,#39202d 0%,#171019 48%,#09080b 100%);display:flex;align-items:center;justify-content:center;padding:22px;transition:opacity .8s ease,visibility .8s ease}
+.lock-screen.gone{opacity:0;visibility:hidden;pointer-events:none}
+.lock-wrap{width:min(520px,100%);text-align:center;position:relative}
+.lock-kicker{font:10px 'DM Mono';letter-spacing:.24em;color:var(--pink);text-transform:uppercase;margin-bottom:28px}
+.envelope-scene{height:245px;display:flex;align-items:center;justify-content:center;perspective:1000px;margin:0 auto 24px}
+.envelope{width:min(360px,84vw);height:205px;position:relative;filter:drop-shadow(0 22px 35px #0009);transform-style:preserve-3d}
+.env-back{position:absolute;inset:0;background:#d9c5b4;border-radius:5px}
+.env-letter{position:absolute;left:8%;right:8%;bottom:8px;height:82%;background:#f5ecdf;color:#251a20;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:15px;transition:transform 1s ease .2s;z-index:1}
+.env-letter b{font:italic 26px 'Playfair Display';color:#8d263e}
+.env-letter small{font:9px 'DM Mono';letter-spacing:.16em;margin-top:9px;color:#74636a}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#eadbca,#c9ac9c);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3}
+.env-flap{position:absolute;inset:0;background:linear-gradient(160deg,#f0dfcf,#c9ad9e);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .85s ease;z-index:4;backface-visibility:hidden}
+.seal{position:absolute;z-index:5;left:50%;top:57%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#8d263e;border:1px solid #e9aebd;display:grid;place-items:center;color:#f8e8df;font:23px 'Playfair Display';box-shadow:0 4px 14px #5b1d30aa;transition:opacity .3s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .env-letter{transform:translateY(-105px);transition-delay:.35s}
+.envelope.open .seal{opacity:0}
+.lock-title{font:clamp(2rem,6vw,3.2rem) 'Playfair Display';font-weight:500;margin:0 0 10px}
+.lock-sub{font-size:13px;line-height:1.7;color:#c9bdc0;margin:0 auto 24px;max-width:350px}
+.pin-row{display:flex;gap:10px;justify-content:center;margin:0 auto 18px}
+.pin-row input{width:190px;background:#ffffff0a;border:1px solid #e9aebd66;color:var(--cream);padding:14px 16px;text-align:center;letter-spacing:.45em;font:16px 'DM Mono';outline:none;border-radius:0}
+.pin-row input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e9aebd18}
+.pin-row input::placeholder{color:#8f8088;letter-spacing:.22em;font-size:10px}
+.unlock-btn{border:1px solid #e9aebd88;background:var(--pink);color:#1b1118;padding:14px 24px;font:10px 'DM Mono';letter-spacing:.16em;text-transform:uppercase;transition:.25s}
+.unlock-btn:hover{transform:translateY(-2px);background:#f3c5d0}
+.lock-error{height:18px;color:#f0a5b4;font:10px 'DM Mono';letter-spacing:.08em;margin-top:12px}
+.lock-hint{font:9px 'DM Mono';letter-spacing:.12em;color:#897c83;margin-top:18px}
+@media(max-width:500px){.envelope-scene{height:215px}.envelope{height:175px}.env-letter b{font-size:22px}}
+
+
+.lock-screen:before,.lock-screen:after{content:"✧";position:absolute;color:#e9aebd55;font:30px 'Playfair Display';animation:float 6s ease-in-out infinite}
+.lock-screen:before{left:12%;top:18%}.lock-screen:after{right:13%;bottom:16%;animation-delay:2s}
+.lock-kicker{font-size:9px}
+.env-letter{box-shadow:inset 0 0 0 1px #a78b7c55,inset 0 0 0 7px #f5ecdf,inset 0 0 0 8px #a78b7c33}
+.env-letter:after{content:"♡";font:18px 'Playfair Display';color:#9a455a;margin-top:12px}
+.seal{font-size:24px}
+.lock-hint{line-height:2;color:#b8a5ad}
+.lock-hint small{font:9px 'DM Mono';color:#897c83;letter-spacing:.08em}
+.lock-hint span{color:var(--pink)}
+.lock-error{height:auto;min-height:22px;margin-top:13px}
+.pin-row{flex-wrap:wrap}
+.pin-row input{height:48px}
+.unlock-btn{height:48px}
+.lock-screen .lock-wrap{animation:rise .8s ease both}
+@keyframes wiggle{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.envelope.shake{animation:wiggle .35s ease}
+
+
+.lock-count-label{font:9px 'DM Mono';letter-spacing:.18em;color:var(--pink);margin-top:25px}
+.lock-countdown{font:clamp(23px,5vw,34px) 'DM Mono';letter-spacing:.12em;color:var(--cream);margin:10px 0 3px;font-variant-numeric:tabular-nums}
+.lock-count-caption{font:8px 'DM Mono';letter-spacing:.12em;color:#8f8088}
+.birthday-blast{position:fixed;inset:0;z-index:120;background:radial-gradient(ellipse at 50% 42%,#642c43 0%,#21131f 52%,#09080b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s ease;overflow:hidden}
+.birthday-blast.show{opacity:1;visibility:visible}
+.birthday-blast:before,.birthday-blast:after{content:"✧　✦　·　♡　·　✦　✧";position:absolute;color:#f0c5d188;font:18px 'Playfair Display';letter-spacing:.5em;white-space:nowrap;animation:float 7s ease-in-out infinite}
+.birthday-blast:before{top:18%;left:0;right:0}.birthday-blast:after{bottom:18%;left:0;right:0;animation-delay:2s}
+.blast-stars{font-size:24px;color:var(--pink);letter-spacing:.35em;margin-bottom:30px;animation:float 3s ease-in-out infinite}
+.blast-kicker{font:10px 'DM Mono';letter-spacing:.28em;color:var(--pink);margin-bottom:22px}
+.birthday-blast h2{font:clamp(3rem,10vw,8rem)/.95 'Playfair Display';letter-spacing:-.055em;margin:0;color:var(--cream)}
+.birthday-blast h2 em{color:var(--pink);font-weight:500}
+.birthday-blast p{max-width:390px;color:#dfcdd3;line-height:1.8;margin:25px auto 0;font-size:15px}
+.blast-sign{font:italic 23px 'Playfair Display';color:var(--pink);margin-top:30px}
+.birthday-blast.fadeout{opacity:0}
+@media(max-width:500px){.lock-countdown{letter-spacing:.06em}.lock-count-caption{font-size:7px}}
+
+</style>
+</head>
+<body>
+
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-wrap">
+    <div class="lock-kicker">A private little surprise · sealed with love</div>
+    <div class="envelope-scene">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-letter"><b>For Tanisha</b><small>OPEN WHEN YOU'RE READY</small></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="seal">T</div>
+      </div>
+    </div>
+    <h1 class="lock-title">A letter has your name on it.</h1>
+    <p class="lock-sub">A little birthday universe is waiting inside. You can unlock it early… or let the clock surprise you at midnight.</p>
+    <div class="lock-count-label">UNTIL YOUR BIRTHDAY MAGIC BEGINS</div>
+    <div class="lock-countdown" id="lockCountdown">00 : 00 : 00 : 00</div>
+    <div class="lock-count-caption">DAYS &nbsp; : &nbsp; HOURS &nbsp; : &nbsp; MINUTES &nbsp; : &nbsp; SECONDS</div>
+    <div class="pin-row">
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="· · · · · ·" aria-label="Six digit password">
+      <button class="unlock-btn" id="unlockButton" type="button">Open my letter</button>
+    </div>
+    <div class="lock-hint">A tiny clue: think of the person who made this whole universe for you. <span>♡</span></div>
+    <div class="lock-error" id="pinError" aria-live="polite"></div>
+  </div>
+</div>
+
+
+<div class="birthday-blast" id="birthdayBlast" aria-hidden="true">
+  <div class="blast-stars">✦　✧　♡　✧　✦</div>
+  <div class="blast-kicker">THE WAIT IS OVER</div>
+  <h2>HAPPY BIRTHDAY,<br><em>TANISHA.</em></h2>
+  <p>Today, the universe gets to celebrate its favourite girl.</p>
+  <div class="blast-sign">all my love, always ♡</div>
+</div>
+
+<div class="grain"></div><div class="progress" id="progress"></div>
+<header class="topbar"><div class="brand">A universe for Tanisha</div><div class="counter" id="clock">MADE WITH A LITTLE TOO MUCH FEELING</div></header>
+<nav class="dots" aria-label="Section navigation"><a href="#home" class="active"></a><a href="#story"></a><a href="#chocolate"></a><a href="#fruit"></a><a href="#dessert"></a><a href="#flowers"></a><a href="#letter"></a></nav>
+
+<section class="hero" id="home">
+<div class="orb one"></div><div class="orb two"></div>
+<div class="hero-inner">
+<div class="eyebrow">A tiny corner of the internet · reserved for you</div>
+<h1 class="serif">For you,<br><em>Tanisha.</em></h1>
+<p>Somewhere between a random Instagram group chat and a conversation I didn't want to end, you became someone I look forward to every single day.</p>
+<button class="cta" onclick="document.querySelector('#story').scrollIntoView({behavior:'smooth'})">Come a little closer ↗</button>
+<div class="tiny" id="countdown">COUNTING DOWN TO YOUR DAY…</div>
+</div></section>
+
+<section id="story">
+<div class="split">
+<div><div class="eyebrow">01 / The plot twist</div><h2 class="serif">A random chat.<br><em>An un-random feeling.</em></h2><p class="intro">It started with one question in that Instagram group chat. I asked something, you reacted with a question mark, and I texted you. Imagine being this important to someone because of one tiny punctuation mark. The “?” really did the most.</p><p class="intro">A few days later, I confessed… and then your possessive side made an appearance. I act all innocent, but I secretly find it ridiculously cute. And the way you randomly bring up my past just to taunt me? Ma’am, I am being lovingly cross-examined for events that happened before you even entered the plot.</p><p class="intro">For the record: the past is the past. The person I am excited about right now is you. Also, please continue being clingy. I have absolutely no plans to complain.</p></div>
+<div class="memory-card"><div class="number">NOTE NO. 001</div><blockquote>“One question mark. One text. One confession. And suddenly, my favourite person.”</blockquote><small>THE MOST ICONIC “?” IN INTERNET HISTORY</small></div>
+</div></section>
+
+<section class="section-light" id="chocolate">
+<div class="eyebrow">02 / The emergency happiness vault</div><h2 class="serif">A little sweetness<br><em>for every mood.</em></h2>
+<p class="intro">Five very important members of the Tanisha happiness department. Tap one. Each has a message, and absolutely no expiry date.</p>
+<div class="grid" id="chocoGrid"></div>
+</section>
+
+<section id="fruit">
+<div class="eyebrow">03 / A garden of favourites</div><h2 class="serif">Sweet, sunny,<br><em>and a little magical.</em></h2>
+<p class="intro">A tiny garden inspired by the things you love. Pick a fruit and see what grows.</p>
+<div class="grid" id="fruitGrid"></div>
+</section>
+
+<section class="section-light" id="dessert">
+<div class="eyebrow">04 / The dessert atelier</div><h2 class="serif">Life is short.<br><em>Order the dessert.</em></h2>
+<p class="intro">An extremely serious and scientifically unverified ranking of things that deserve to make you smile.</p>
+<div class="grid" id="dessertGrid"></div>
+</section>
+
+<section id="flowers">
+<div class="eyebrow">05 / The flower shop</div><h2 class="serif">A little bouquet<br><em>of you.</em></h2>
+<p class="intro">Your favourite flowers, each carrying a tiny note. Pick one and take the message with you.</p>
+<div class="grid" id="flowerGrid"></div>
+</section>
+
+<section id="letter">
+<div class="split">
+<div><div class="eyebrow">06 / Open when you want a smile</div><h2 class="serif">A letter,<br><em>just for you.</em></h2><p class="intro">No grand speech. Just a few things I wanted you to know, without having to find the perfect moment to say them.</p><button class="cta" onclick="openModal('A little letter for Tanisha', 'I still think it is funny that all of this began with a random group chat. I am really glad I found you there. I love how easily we can get clingy, how talking to you has become something I look forward to, and how excited I am about what is still ahead of us.\\n\\nAnd now there is December 16. You say you have seen me around college before; I apparently missed my own meet-cute. I cannot wait to finally meet you properly in Mumbai.\\n\\nUntil then, I hope today makes you feel celebrated, adored, and very, very special. Happy birthday, Tanisha. I am so happy you exist.\\n\\n— your favourite notification (hopefully)')">Open your letter ↗</button></div>
+<div class="memory-card"><div class="number">A DATE TO LOOK FORWARD TO</div><blockquote>16 December.<br> Mumbai.<br><em>Finally, hello.</em></blockquote><small>OUR FIRST MEET-UP — CAN'T WAIT</small></div>
+</div></section>
+
+<section class="final" id="final">
+<div class="eyebrow">07 / One last thing</div><h2 class="serif">The world got<br><em>luckier today.</em></h2>
+<p class="intro">Happy birthday, Tanisha. I hope this year brings you the kind of happiness that sneaks up on you, the kind of love that feels easy, and a thousand little reasons to smile.</p>
+<div class="signature">Made with love, just for you.</div>
+<button class="cta" onclick="window.scrollTo({top:0,behavior:'smooth'})">Replay our little universe ↑</button>
+</section>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="x" onclick="closeModal()" aria-label="Close">×</button><div class="eyebrow">A little something for you</div><h3 id="modalTitle"></h3><p id="modalText"></p></div></div>
+<script>
+const chocolates=[
+['△','Toblerone','A triangle for my favourite troublemaker. Three sides, zero chances of me getting over you. Also, if you ever say “just one piece”, I know that means I am not getting any.'],
+['🥥','Bounty','A tiny tropical holiday for my favourite girl. You bring the sunshine; I will bring the questionable dance moves. Deal?'],
+['🥚','Kinder Joy','THE OFFICIAL TANISHA PEACE TREATY. If you are angry: deploy one Kinder Joy. If you are still angry: deploy another and prepare a sincere apology. If you are angry because I teased you about your teasing… I plead guilty.'],
+['🍫','Nutella','Like our chats: one little taste turns into “okay, five more minutes” and suddenly it is way past bedtime. Also, I would share my last spoonful with you. That is serious commitment.'],
+['✨','Ferrero Rocher','Golden wrapper for a girl who deserves the royal treatment. Please accept this tiny edible crown, Your Highness. I am still appealing the charges from your past-related interrogations.']
+];
+const fruits=[
+['🥭','Mango','You are mango-level sweet. This is a scientific finding from the Institute of Me Being Very Into You. No peer review required.'],
+['🍈','Custard apple','A little mystery wrapped in sweetness. Much like you: cute one second, plotting your next teasing question the next.'],
+['🍍','Pineapple','Okay miss pineapple… we both know this fruit has a whole reputation. I am keeping this message innocent-ish because it is your birthday. For now, I shall simply say: you, me, pineapple jokes, and absolutely no explanation for anyone else. 😇'],
+['🐉','Dragon fruit','Pretty, a little dramatic, and impossible to mistake for anything ordinary. Basically your entrance into my notifications.']
+];
+const desserts=[
+['☕','Tiramisu','“Pick me up” is literally the assignment. Although, honestly, one “hey you” from you already does the job.'],
+['🥮','Baklava','Layers on layers. Like your many ways of teasing me. I am still discovering them, and somehow I keep asking for more.'],
+['🤍','Kunafa','A warm, sweet little hug in dessert form. Consider this a rain check for when I finally get to see you in Mumbai.'],
+['💎','Kaju katli','Elegant, iconic, and slightly addictive. I refuse to elaborate because you already know I am talking about both the sweet and the girl.'],
+['⚪','Rasgulla','Soft, sweet, and squeezable. Not that I am making any demands. (I am absolutely making a tiny request for a hug.)'],
+['🟡','Besan laddu','Round little happiness balls. One for every time you make me smile at my phone like an idiot. So… we may need a very large box.'],
+['🌹','Gulab jamun','Warm hug energy. Saving the real one for December 16. Please do not redeem this before then; Mumbai is the collection point.'],
+['🥛','Rasmalai','Soft, dreamy, and a little extra. Just like the way I imagine our first hello going. I might be smiling like a fool.'],
+['🌀','Jalebi','A little twisty, a little chaotic, and somehow still perfectly sweet. Our conversations have this exact energy.']
+];
+const flowers=[
+['✧','Dandelions','Make a wish, pretty girl. Mine is very simple: more conversations, more laughs, and lots more days where I get to be your favourite notification.'],
+['☁','Baby’s breath','Tiny flowers, enormous soft-girl energy. A little reminder that the smallest things — like your question-mark reaction — can turn into something lovely.'],
+['🌹','Roses','Classic romance for the girl who deserves to be adored. One rose for every time you make me blush and then pretend you did nothing.'],
+['🌷','Tulips','A fresh little beginning. Seems fitting for two people who started with a random chat and are about to say hello properly.'],
+['🌻','Sunflowers','For your sunshine moments. And for when you are being sunshine with a side of “explain yourself, mister”.'],
+['✿','Lilies','Elegant, lovely, and impossible not to notice. Basically, the effect you have when your name pops up on my screen.']
+];
+function fillGrid(id,items,label){document.getElementById(id).innerHTML=items.map((x,i)=>`<button class="tile ${id==='chocoGrid'||id==='dessertGrid'?'light':''}" onclick="openModal('${x[1].replace(/'/g,"\\'")}','${x[2].replace(/'/g,"\\'")}')"><span class="emoji">${x[0]}</span><strong>${x[1]}</strong><span>${label} · 0${i+1}</span></button>`).join('')}
+fillGrid('chocoGrid',chocolates,'UNWRAP');fillGrid('fruitGrid',fruits,'PICK');fillGrid('dessertGrid',desserts,'TASTE');fillGrid('flowerGrid',flowers,'BLOOM');
+function openModal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text.replace(/\\n/g,'\n');document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+// Midnight is fixed to India Standard Time (Asia/Kolkata): 13 Dec 2026, 00:00 IST.
+const birthdayTarget=Date.parse('2026-12-12T18:30:00Z');
+let birthdayReleased=false;
+const lockCountdown=document.getElementById('lockCountdown');
+const lockScreen=document.getElementById('lockScreen');
+const envelope=document.getElementById('envelope');
+const pinInput=document.getElementById('pinInput');
+const pinError=document.getElementById('pinError');
+const birthdayBlast=document.getElementById('birthdayBlast');
+
+function showBirthdayBlast(){
+  if(birthdayReleased)return;
+  birthdayReleased=true;
+  if(lockScreen && document.body.contains(lockScreen)){
+    envelope.classList.add('open');
+    document.querySelector('.lock-title').textContent='For you, Tanisha.';
+    document.querySelector('.lock-sub').textContent='A whole little universe, made with all my love.';
+    document.getElementById('unlockButton').style.opacity='0';
+    pinInput.style.opacity='0';
+    document.querySelector('.lock-hint').style.opacity='0';
+    lockCountdown.textContent='00 : 00 : 00 : 00';
+    setTimeout(()=>lockScreen.classList.add('gone'),1250);
+    setTimeout(()=>lockScreen.remove(),2150);
+  }
+  birthdayBlast.classList.add('show');
+  birthdayBlast.setAttribute('aria-hidden','false');
+  setTimeout(()=>{
+    birthdayBlast.classList.add('fadeout');
+    setTimeout(()=>{birthdayBlast.classList.remove('show','fadeout');birthdayBlast.setAttribute('aria-hidden','true');},900);
+  },4300);
+}
+function updateCountdown(){
+  const now=Date.now();
+  const remaining=birthdayTarget-now;
+  const pageCountdown=document.getElementById('countdown');
+  if(remaining<=0){
+    if(lockCountdown)lockCountdown.textContent='00 : 00 : 00 : 00';
+    if(pageCountdown)pageCountdown.textContent='IT’S YOUR DAY. HAPPY BIRTHDAY, TANISHA ♡';
+    if(!birthdayReleased)showBirthdayBlast();
+  }else{
+    const days=Math.floor(remaining/86400000);
+    const hours=Math.floor((remaining%86400000)/3600000);
+    const mins=Math.floor((remaining%3600000)/60000);
+    const secs=Math.floor((remaining%60000)/1000);
+    const pad=n=>String(n).padStart(2,'0');
+    if(lockCountdown)lockCountdown.textContent=`${pad(days)} : ${pad(hours)} : ${pad(mins)} : ${pad(secs)}`;
+    if(pageCountdown)pageCountdown.textContent=`YOUR DAY ARRIVES IN  ${pad(hours+days*24)} : ${pad(mins)} : ${pad(secs)}`;
+  }
+  const clock=document.getElementById('clock');
+  if(clock)clock.textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'}).format(new Date());
+}
+const wrongPinMessages=[
+  "Nope, sweetheart. Even the envelope is blushing. Try again. ♡",
+  "Not quite, birthday girl. Your secret admirer left you a six-digit puzzle. ✧",
+  "The envelope says: close, but no love-letter yet. One more try, cutie. 💌",
+  "Incorrect, miss detective. Your favourite person believes in you. ♡"
+];
+let wrongPinCount=0;
+function unlockEnvelope(){
+  if(birthdayReleased)return;
+  const entered=pinInput.value.replace(/\D/g,'').slice(0,6);
+  if(entered==='130206'){
+    pinError.textContent='';
+    showBirthdayBlast();
+  }else{
+    pinError.textContent=wrongPinMessages[wrongPinCount%wrongPinMessages.length];
+    wrongPinCount++;
+    envelope.classList.remove('shake');
+    void envelope.offsetWidth;
+    envelope.classList.add('shake');
+    pinInput.value='';
+    pinInput.focus();
+  }
+}
+document.getElementById('unlockButton').addEventListener('click',unlockEnvelope);
+pinInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();unlockEnvelope();}});
+pinInput.addEventListener('input',()=>{pinInput.value=pinInput.value.replace(/\D/g,'').slice(0,6);});
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+const sections=[...document.querySelectorAll('section')],dots=[...document.querySelectorAll('.dots a')];function update(){let y=window.scrollY+window.innerHeight*.4;let active=0;sections.forEach((s,i)=>{if(s.offsetTop<=y)active=i});dots.forEach((d,i)=>d.classList.toggle('active',i===active));let max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%'}window.addEventListener('scroll',update);update();
+</script>
+</body></html>
